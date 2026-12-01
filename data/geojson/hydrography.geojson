@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "name": "hydrography",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -7.64,
+            33.51
+          ],
+          [
+            -7.625,
+            33.54
+          ],
+          [
+            -7.6,
+            33.57
+          ],
+          [
+            -7.598,
+            33.6
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Oued Bouskoura",
+        "watercourse_type": "oued"
+      }
+    }
+  ]
+}

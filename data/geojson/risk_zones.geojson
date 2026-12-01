@@ -1,0 +1,216 @@
+{
+  "type": "FeatureCollection",
+  "name": "risk_zones",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.63,
+              33.588
+            ],
+            [
+              -7.575,
+              33.59
+            ],
+            [
+              -7.572,
+              33.612
+            ],
+            [
+              -7.628,
+              33.61
+            ],
+            [
+              -7.63,
+              33.588
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Port et Médina",
+        "risk_level": "critical",
+        "description": "Bas quartier portuaire simulé, exposé aux remontées d'eau."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.57,
+              33.575
+            ],
+            [
+              -7.515,
+              33.578
+            ],
+            [
+              -7.51,
+              33.63
+            ],
+            [
+              -7.568,
+              33.628
+            ],
+            [
+              -7.57,
+              33.575
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Aïn Sebaâ — Sidi Moumen",
+        "risk_level": "high",
+        "description": "Secteur est simulé, ruissellement urbain et points bas."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.515,
+              33.6
+            ],
+            [
+              -7.465,
+              33.602
+            ],
+            [
+              -7.462,
+              33.65
+            ],
+            [
+              -7.512,
+              33.648
+            ],
+            [
+              -7.515,
+              33.6
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Sidi Bernoussi",
+        "risk_level": "high",
+        "description": "Zone industrielle simulée au nord-est."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.705,
+              33.568
+            ],
+            [
+              -7.655,
+              33.57
+            ],
+            [
+              -7.652,
+              33.608
+            ],
+            [
+              -7.702,
+              33.606
+            ],
+            [
+              -7.705,
+              33.568
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Aïn Diab — Corniche",
+        "risk_level": "medium",
+        "description": "Façade atlantique simulée, ruissellement de la corniche."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.705,
+              33.535
+            ],
+            [
+              -7.655,
+              33.538
+            ],
+            [
+              -7.652,
+              33.572
+            ],
+            [
+              -7.702,
+              33.57
+            ],
+            [
+              -7.705,
+              33.535
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Hay Hassani",
+        "risk_level": "medium",
+        "description": "Quartier sud-ouest simulé, sensibilité moyenne."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -7.655,
+              33.562
+            ],
+            [
+              -7.632,
+              33.564
+            ],
+            [
+              -7.63,
+              33.598
+            ],
+            [
+              -7.653,
+              33.596
+            ],
+            [
+              -7.655,
+              33.562
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Anfa — Maarif",
+        "risk_level": "low",
+        "description": "Plateau urbain simulé, aléa plus faible dans ce prototype."
+      }
+    }
+  ]
+}
