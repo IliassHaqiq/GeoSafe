@@ -25,6 +25,11 @@ import type {
 import type { CityProps, HydroProps, SensorProps, ZoneProps } from "./types";
 
 type Tab = "alerts" | "measures" | "analysis" | "perf";
+export type Theme = "dark" | "light";
+
+function initialTheme(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
 
 const EMPTY_LAYERS = {
   city: true,
@@ -54,6 +59,12 @@ export default function App() {
   const [benchmark, setBenchmark] = useState<BenchmarkRow[] | null>(null);
   const [benchmarkRunning, setBenchmarkRunning] = useState(false);
   const [benchmarkError, setBenchmarkError] = useState<string | null>(null);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("geosafe-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     let stop = false;
@@ -146,8 +157,16 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <h1>GeoSafe Maroc</h1>
-          <p>Surveillance simulée des risques d'inondation — Casablanca</p>
+          <span className="logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2.5c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z" />
+              <path d="M9 14.5a3 3 0 0 0 3 3" />
+            </svg>
+          </span>
+          <div>
+            <h1>GeoSafe Maroc</h1>
+            <p>Surveillance simulée des risques d'inondation — Casablanca</p>
+          </div>
         </div>
         <div className="pipeline" aria-label="Chaîne de traitement">
           <span>Capteurs</span>
@@ -160,13 +179,40 @@ export default function App() {
           <i>→</i>
           <span>Carte</span>
         </div>
-        <div className="live">
-          {kafka?.connected ? `${kafka.ingested} mesures reçues` : "Flux en connexion"}
+        <div className="topbar-actions">
+          <div className={`live${kafka?.connected ? " on" : ""}`}>
+            {kafka?.connected ? (
+              <>
+                <b>{kafka.ingested}</b>
+                <span>mesures reçues</span>
+              </>
+            ) : (
+              "Flux en connexion"
+            )}
+          </div>
+          <button
+            className="theme-toggle"
+            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+            aria-label={theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}
+            title={theme === "dark" ? "Mode clair" : "Mode sombre"}
+          >
+            {theme === "dark" ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+              </svg>
+            )}
+          </button>
         </div>
       </header>
       {error && <p className="banner">{error}</p>}
       <main className="main">
         <MapPanel
+          theme={theme}
           cities={cities}
           zones={zones}
           hydro={hydro}

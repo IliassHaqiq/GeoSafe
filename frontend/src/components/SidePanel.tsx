@@ -26,7 +26,7 @@ export default function SidePanel(props: Props) {
   return (
     <aside className="panel">
       <div className="stats">
-        <div className="stat">
+        <div className={`stat${dash?.open_alerts ? " alert" : ""}`}>
           <b>{dash?.open_alerts ?? "—"}</b>
           <span>Alertes</span>
         </div>
@@ -125,7 +125,7 @@ function Measures({ measurements }: { measurements: Measurement[] }) {
               {formatWhen(item.recorded_at)} · susceptibilité {formatNumber(item.susceptibility, 2)}
             </div>
           </div>
-          <div style={{ textAlign: "right" }}>
+          <div className="measure-values">
             <div>{formatNumber(item.rainfall_mm)} mm</div>
             <div className="note">{formatNumber(item.water_level_m, 2)} m</div>
             {item.alert_level && <span className={`badge ${item.alert_level}`}>{ALERT_LABEL[item.alert_level]}</span>}
@@ -252,7 +252,7 @@ function Performance({
           <summary>
             Plan {row.query_name} {row.with_gist ? "avec GiST" : "sans GiST"}
           </summary>
-          <pre style={{ whiteSpace: "pre-wrap", fontSize: 11 }}>{row.plan}</pre>
+          <pre>{row.plan}</pre>
         </details>
       ))}
     </>

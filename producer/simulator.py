@@ -29,7 +29,9 @@ INTERVAL = float(os.environ.get("INTERVAL_SECONDS", "2.5"))
 
 
 def sample(profile: str) -> tuple[float, float]:
+    #tirage aléatoire entre 0 et 1
     roll = random.random()
+    #capteur est exposé
     if profile == "exposed":
         if roll < 0.25:
             return round(random.uniform(1, 10), 1), round(random.uniform(0.2, 0.8), 2)

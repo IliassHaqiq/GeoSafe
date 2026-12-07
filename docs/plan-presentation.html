@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>GeoSafe Maroc — Plan de présentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm 15mm;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 10.5pt; }
+  body {
+    margin: 0;
+    color: #1c1915;
+    font-family: "Segoe UI", "Source Sans 3", Calibri, sans-serif;
+    line-height: 1.45;
+    background: white;
+  }
+  h1, h2, h3, h4 { font-family: "Segoe UI", Calibri, sans-serif; line-height: 1.2; margin: 0; }
+  p { margin: 0.35em 0 0.55em; }
+  code, .file {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.88em;
+    background: #f3efe6;
+    padding: 0.05em 0.28em;
+    border-radius: 3px;
+  }
+  .cover {
+    min-height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    padding: 8mm 2mm 4mm;
+  }
+  .kicker {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: #8a5a12;
+    font-weight: 650;
+  }
+  .cover h1 {
+    font-size: 2.55rem;
+    margin-top: 10mm;
+    max-width: 16ch;
+  }
+  .cover .lead {
+    font-size: 1.15rem;
+    max-width: 38em;
+    color: #3d3830;
+    margin-top: 6mm;
+  }
+  .flow {
+    margin-top: 12mm;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .flow span {
+    background: #1c1915;
+    color: #f7f3ea;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .flow i { color: #8a5a12; font-style: normal; font-weight: 700; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    margin-top: 14mm;
+    border-top: 1px solid #e4dccb;
+    padding-top: 8mm;
+  }
+  .meta-grid b { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a12; }
+  h2 {
+    font-size: 1.28rem;
+    margin: 0 0 0.35em;
+    padding-top: 0.15em;
+  }
+  h2 .num {
+    color: #8a5a12;
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.35em;
+  }
+  h3 { font-size: 1.02rem; margin: 0.85em 0 0.25em; }
+  h4 { font-size: 0.95rem; margin: 0.7em 0 0.2em; color: #3d3830; }
+  .part { page-break-before: always; }
+  .part:first-of-type { page-break-before: auto; }
+  .say, .show, .time {
+    border-left: 3px solid #c4a574;
+    padding: 0.35em 0.7em;
+    margin: 0.45em 0 0.7em;
+    background: #faf7f1;
+  }
+  .say strong, .show strong, .time strong { color: #8a5a12; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 0.4em 0 0.8em; font-size: 0.92em; }
+  th, td { text-align: left; vertical-align: top; padding: 0.32em 0.45em; border-bottom: 1px solid #e4dccb; }
+  th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: #6b6256; font-weight: 650; }
+  ul, ol { margin: 0.3em 0 0.7em; padding-left: 1.15em; }
+  li { margin: 0.18em 0; }
+  .toc { page-break-after: always; }
+  .toc ol { list-style: none; padding: 0; }
+  .toc li { display: flex; gap: 0.7em; padding: 0.28em 0; border-bottom: 1px solid #eee6d8; }
+  .toc .n { color: #8a5a12; font-variant-numeric: tabular-nums; width: 1.6em; }
+  .small { color: #5c564c; font-size: 0.92em; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="kicker">Plan de soutenance · prototype académique</div>
+    <h1>GeoSafe Maroc, de A à Z</h1>
+    <p class="lead">Fil conducteur pour présenter le projet en suivant le trajet d'une mesure : de la géométrie de référence jusqu'à l'alerte sur la carte, en ouvrant le fichier qui fait le travail à chaque étape.</p>
+    <div class="flow">
+      <span>Données</span><i>→</i>
+      <span>PostGIS</span><i>→</i>
+      <span>Kafka</span><i>→</i>
+      <span>ingest_measurement</span><i>→</i>
+      <span>API</span><i>→</i>
+      <span>Carte</span>
+    </div>
+  </div>
+  <div class="meta-grid">
+    <div><b>Durée conseillée</b>20 minutes, dont 6 de démonstration</div>
+    <div><b>Phrase d'ouverture</b>Une mesure simulée part d'un capteur, traverse Kafka, est jugée par PostGIS, puis apparaît sur la carte.</div>
+    <div><b>À avoir ouvert</b>localhost:8080, Swagger :8000/docs, ce plan, <span class="file">docs/requetes-demo.sql</span></div>
+    <div><b>À dire tôt</b>Mesures, seuils et zones sont simulés. Ce n'est pas un système officiel de prévention.</div>
+  </div>
+</section>
+
+<section class="toc">
+  <p class="kicker">Sommaire</p>
+  <h2>Ordre de la prise de parole</h2>
+  <ol>
+    <li><span class="n">A</span><span>Avant de parler : la démo doit déjà tourner</span></li>
+    <li><span class="n">B</span><span>Accroche, sujet, limite du prototype</span></li>
+    <li><span class="n">C</span><span>La chaîne et le rôle de chaque brique</span></li>
+    <li><span class="n">D</span><span>Le modèle : deux géométries, deux sortes de relations</span></li>
+    <li><span class="n">E</span><span>Fabriquer le jeu de données</span></li>
+    <li><span class="n">F</span><span>Docker, et l'ordre de démarrage</span></li>
+    <li><span class="n">G</span><span>La base se construit toute seule, scripts 01 à 09</span></li>
+    <li><span class="n">H</span><span>La fonction qui décide : <span class="file">ingest_measurement</span></span></li>
+    <li><span class="n">I</span><span>Le producteur Kafka</span></li>
+    <li><span class="n">J</span><span>Le consommateur et le pool PostgreSQL</span></li>
+    <li><span class="n">K</span><span>L'API, route par route</span></li>
+    <li><span class="n">L</span><span>La carte et le panneau</span></li>
+    <li><span class="n">M</span><span>Démonstration en direct, geste par geste</span></li>
+    <li><span class="n">N</span><span>Les requêtes du cours, une par une</span></li>
+    <li><span class="n">O</span><span>QGIS, import GeoJSON, clôture</span></li>
+  </ol>
+  <p class="small">Chaque partie indique le temps, l'idée à faire passer, le fichier à montrer, et une formulation prête à dire.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">A</span>Avant de parler</h2>
+  <div class="time"><strong>Avant la salle</strong>Cinq minutes de préparation, hors du temps de parole.</div>
+  <ol>
+    <li>Docker Desktop est lancé. <span class="file">docker compose up --build</span> depuis le dossier du projet.</li>
+    <li>Le premier volume PostgreSQL exécute <span class="file">db/init</span> dans l'ordre alphabétique. Le fichier <span class="file">05_raster.sql</span> est produit par <span class="file">python db/generate_reference_data.py</span>. Il doit être présent avant ce premier démarrage, sinon la table raster reste vide et le contrôle <span class="file">09_checks.sql</span> arrête le conteneur.</li>
+    <li>Ouvrir http://localhost:8080 et attendre que le compteur « mesures reçues » augmente.</li>
+    <li>Garder un onglet sur http://localhost:8000/docs.</li>
+    <li>Avoir <span class="file">docs/requetes-demo.sql</span> prêt dans un éditeur, et <span class="file">scripts/psql.ps1</span> si une requête doit être lancée en direct.</li>
+  </ol>
+  <div class="show"><strong>Si la base a déjà été créée sans le raster</strong>Arrêter avec <span class="file">docker compose down -v</span> seulement après avoir régénéré les SQL, puis relancer. Le <span class="file">-v</span> efface le volume : les mesures simulées repartent de zéro, ce qui est le comportement voulu pour une démo propre.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">B</span>Accroche</h2>
+  <div class="time"><strong>1 minute</strong>Rester sur la carte, sans ouvrir de code.</div>
+  <div class="say"><strong>À dire</strong>GeoSafe simule une surveillance d'inondation à Casablanca. Des capteurs envoient une mesure toutes les 2,5 secondes. PostGIS décide si cette mesure ouvre une alerte. La carte ne fait qu'afficher le résultat. Les seuils et les polygones sont un jeu de cours, pas une carte officielle des risques.</div>
+  <p>Montrer le bandeau du haut : Capteurs, Kafka, PostGIS, ST_*, Carte. C'est le plan de toute la suite. Annoncer que chaque flèche correspond à un fichier.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">C</span>Pourquoi cette chaîne</h2>
+  <div class="time"><strong>2 minutes</strong>Fichier : <span class="file">README.md</span>, tableau « Pourquoi cette stack », puis <span class="file">docker-compose.yml</span>.</div>
+  <table>
+    <thead><tr><th>Brique</th><th>Rôle dans le projet</th><th>Fichier qui l'incarne</th></tr></thead>
+    <tbody>
+      <tr><td>PostGIS</td><td>Stocke les géométries, calcule les relations, porte l'index GiST</td><td><span class="file">db/init/*.sql</span></td></tr>
+      <tr><td>Raster</td><td>Susceptibilité continue, une valeur par pixel de 250 m</td><td><span class="file">05_raster.sql</span>, <span class="file">ST_Value</span></td></tr>
+      <tr><td>Kafka</td><td>Découple le simulateur du traitement. Le topic s'appelle <span class="file">sensor-measurements</span></td><td>service <span class="file">kafka</span></td></tr>
+      <tr><td>FastAPI</td><td>Consomme le topic et publie le GeoJSON</td><td><span class="file">backend/app</span></td></tr>
+      <tr><td>React + Leaflet</td><td>Carte en WGS84, le même système que le GPS</td><td><span class="file">frontend/src</span></td></tr>
+      <tr><td>QGIS</td><td>Même base, atelier SIG à part de la carte web</td><td><span class="file">qgis/README.md</span></td></tr>
+    </tbody>
+  </table>
+  <div class="say"><strong>À dire</strong>MongoDB et Apache Sedona sont cités dans le cours et laissés de côté exprès. Le travail demandé est le SQL spatial, l'index GiST et le raster. Sedona sert au-delà d'une dizaine de millions de lignes et ne stocke rien. Ici le stockage reste PostGIS, et le partitionnement mensuel des mesures prépare la croissance.</div>
+  <p>Dans <span class="file">docker-compose.yml</span>, montrer les <span class="file">depends_on</span> : la base et Kafka deviennent sains, puis l'API, puis le producteur et le site. Le producteur ne publie rien tant que <span class="file">GET /api/health</span> échoue.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">D</span>Le modèle spatial</h2>
+  <div class="time"><strong>2 minutes</strong>Fichier : <span class="file">docs/MODELE.md</span>, puis les trois lignes de <span class="file">spatial_reference_choice</span> dans <span class="file">db/init/02_schema.sql</span>.</div>
+  <div class="say"><strong>À dire</strong>Une entité située porte des attributs et une géométrie. La ville contient les capteurs par une clé étrangère <span class="file">city_id</span>. L'appartenance d'un capteur à une zone à risque n'est pas stockée : elle se recalcule avec <span class="file">ST_Within</span> ou <span class="file">ST_DWithin</span>.</div>
+  <table>
+    <thead><tr><th>Rôle</th><th>SRID</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td>storage</td><td>EPSG:4326 WGS 84</td><td>Colonnes <span class="file">geom</span>, GPS, GeoJSON, Leaflet</td></tr>
+      <tr><td>metric</td><td>EPSG:32629 UTM 29N</td><td>Colonnes <span class="file">geom_utm</span>, distances, aires, tampon, raster</td></tr>
+      <tr><td>display</td><td>EPSG:3857 Web Mercator</td><td>Tuiles OpenStreetMap seulement. Ce SRID n'est pas stocké</td></tr>
+    </tbody>
+  </table>
+  <p>Casablanca est dans le fuseau UTM 29 Nord. Un seuil de 300 mètres n'a pas de sens en degrés. Chaque table géographique a donc les deux colonnes, et un index GiST sur chacune.</p>
+  <p>Montrer aussi que <span class="file">measurements</span> est partitionnée par mois sur <span class="file">recorded_at</span>, et que la clé étrangère de <span class="file">alerts</span> est <span class="file">(measurement_id, measurement_at)</span> : la clé d'une table partitionnée contient la clé de partition.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">E</span>D'où viennent les géométries</h2>
+  <div class="time"><strong>2 minutes</strong>Fichier : <span class="file">db/generate_reference_data.py</span>. On ne l'exécute pas pendant la démo.</div>
+  <p>Ce script est la source hors ligne. <span class="file">main()</span> vérifie le jeu, puis écrit le CSV, les GeoJSON et les SQL de chargement.</p>
+  <table>
+    <thead><tr><th>Fonction</th><th>Ce qu'elle produit</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">utm29n</span></td><td>Longitude et latitude vers des mètres UTM 29N, sans librairie externe. Sert au contrôle et au raster.</td></tr>
+      <tr><td><span class="file">verify</span></td><td>Refuse d'écrire si un capteur est mal placé. Médina doit être dans le port. <span class="file">CSB-EXT-01</span> doit rester entre 40 et 300 m du bord. Bouskoura doit rester loin du couloir.</td></tr>
+      <tr><td><span class="file">write_csv</span></td><td><span class="file">data/sensors.csv</span></td></tr>
+      <tr><td><span class="file">write_geojson</span></td><td>Ville, zones et oued dans <span class="file">data/geojson</span>, pour QGIS et <span class="file">ogr2ogr</span>.</td></tr>
+      <tr><td><span class="file">write_city_sql</span></td><td><span class="file">03_city_and_sensors.sql</span></td></tr>
+      <tr><td><span class="file">write_zones_sql</span></td><td><span class="file">04_zones_and_hydro.sql</span>, y compris le tampon de 400 m.</td></tr>
+      <tr><td><span class="file">write_raster_sql</span></td><td><span class="file">05_raster.sql</span> : quatre tuiles, pixels de 250 m, SRID 32629.</td></tr>
+      <tr><td><span class="file">susceptibility</span></td><td>Champ continu : fort le long de l'oued et autour du port, plus faible vers l'est intérieur.</td></tr>
+    </tbody>
+  </table>
+  <div class="say"><strong>À dire</strong>Le démarrage Docker charge le SQL, pas les GeoJSON. Les GeoJSON sont la voie d'échange du cours, via <span class="file">scripts/import_geojson.ps1</span>, vers des tables de staging qui ne remplacent pas les tables déjà chargées.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">F</span>Les conteneurs</h2>
+  <div class="time"><strong>1 minute</strong>Fichier : <span class="file">docker-compose.yml</span>.</div>
+  <table>
+    <thead><tr><th>Service</th><th>Adresse</th><th>Rôle au démarrage</th></tr></thead>
+    <tbody>
+      <tr><td>db</td><td>localhost:5432</td><td>Image PostGIS 16. Monte <span class="file">db/init</span> dans le dossier d'initialisation et <span class="file">data</span> sur <span class="file">/data</span> pour le COPY du CSV.</td></tr>
+      <tr><td>kafka</td><td>localhost:9092</td><td>Un broker. Les autres conteneurs lui parlent sur <span class="file">kafka:19092</span>.</td></tr>
+      <tr><td>backend</td><td>localhost:8000</td><td>Attend la base et Kafka. Healthcheck : <span class="file">/api/health</span>.</td></tr>
+      <tr><td>producer</td><td>interne</td><td>Attend l'API, puis publie.</td></tr>
+      <tr><td>frontend</td><td>localhost:8080</td><td>Nginx. <span class="file">frontend/nginx.conf</span> envoie <span class="file">/api/</span> vers le backend.</td></tr>
+    </tbody>
+  </table>
+  <p><span class="file">backend/Dockerfile</span> lance Uvicorn. <span class="file">producer/Dockerfile</span> lance <span class="file">simulator.py</span>. <span class="file">frontend/Dockerfile</span> compile le React, puis sert <span class="file">dist</span>.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">G</span>La base, script après script</h2>
+  <div class="time"><strong>4 minutes</strong>Ouvrir les fichiers dans l'ordre. S'arrêter sur une fonction ou un INSERT représentatif, pas sur tout le fichier.</div>
+
+  <h3>01_extensions.sql</h3>
+  <p><span class="file">postgis</span> apporte le type GEOMETRY et les fonctions ST_*. <span class="file">postgis_raster</span> apporte le type RASTER.</p>
+
+  <h3>02_schema.sql</h3>
+  <p>Crée les tables et les index. Point à montrer : <span class="file">import_sensors</span> n'a pas de géométrie. C'est la table de staging du CSV. La conversion arrive au script suivant. Point suivant : les index <span class="file">USING GIST</span> sur <span class="file">geom</span> et <span class="file">geom_utm</span>. L'index B-tree sur <span class="file">sensors.code</span> sert la recherche par code, qui n'est pas une recherche spatiale.</p>
+
+  <h3>03_city_and_sensors.sql</h3>
+  <div class="say"><strong>À dire</strong>La ville entre en WKT par <span class="file">ST_GeomFromText</span>, puis <span class="file">ST_Transform</span> fabrique la colonne en mètres. Les capteurs arrivent en CSV. <span class="file">ST_MakePoint</span>, <span class="file">ST_SetSRID</span> et <span class="file">ST_Transform</span> construisent le point. C'est l'enchaînement du cours pour passer d'un tableau de coordonnées à une géométrie.</div>
+
+  <h3>04_zones_and_hydro.sql</h3>
+  <p>Six polygones saisis en WKT, plus la ligne de l'oued. La zone critique du couloir est la dernière insertion : <span class="file">ST_Buffer(h.geom_utm, 400)</span>, puis reprojection en 4326 pour la colonne d'affichage. Le tampon est calculé en mètres, sur la géométrie UTM.</p>
+
+  <h3>05_raster.sql</h3>
+  <p>Quatre tuiles vides (<span class="file">ST_MakeEmptyRaster</span>, <span class="file">ST_AddBand</span>), pixels remplis par <span class="file">ST_SetValues</span>, contraintes raster, index GiST sur <span class="file">ST_ConvexHull(rast)</span>. Chaque ligne de <span class="file">flood_susceptibility</span> est une tuile. La valeur d'un pixel est une susceptibilité entre 0 et 1.</p>
+
+  <h3>07_views.sql — lectures déjà calculées</h3>
+  <table>
+    <thead><tr><th>Vue</th><th>Ce qu'elle montre au jury</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">v_zone_metrics</span></td><td><span class="file">ST_Area</span> et <span class="file">ST_Perimeter</span> en mètres</td></tr>
+      <tr><td><span class="file">v_hydro_metrics</span></td><td><span class="file">ST_Length</span> de l'oued</td></tr>
+      <tr><td><span class="file">v_sensors_within_zones</span></td><td>Capteurs strictement à l'intérieur d'une zone</td></tr>
+      <tr><td><span class="file">v_mbr_risk_zones</span></td><td><span class="file">ST_Envelope</span>, le rectangle que l'index R-tree compare en premier</td></tr>
+      <tr><td><span class="file">v_raster_at_sensors</span></td><td><span class="file">ST_Value</span> au droit de chaque capteur</td></tr>
+      <tr><td><span class="file">v_alerts_open</span></td><td>Alertes encore ouvertes, jointes au capteur et à la zone</td></tr>
+      <tr><td><span class="file">v_sensors_latest</span></td><td>Dernière mesure de chaque capteur</td></tr>
+    </tbody>
+  </table>
+
+  <h3>08_benchmark.sql</h3>
+  <p><span class="file">benchmark_explain</span> exécute <span class="file">EXPLAIN</span> et renvoie le plan en texte. <span class="file">run_gist_benchmark</span> fabrique une fois 25&nbsp;000 points et 40 tampons, mesure <span class="file">ST_Intersects</span> et le voisinage <span class="file">&lt;-&gt;</span> sans index, recrée les index GiST, remesure, et écrit les durées dans <span class="file">benchmark_runs</span>. Un verrou empêche deux courses en même temps. On le lance depuis l'onglet GiST, pas pendant l'explication du schéma.</p>
+
+  <h3>09_checks.sql</h3>
+  <div class="say"><strong>À dire</strong>Ce script ne charge rien. Il vérifie que le jeu est cohérent : tout capteur est dans la ville, le capteur de la Médina est dans le port, le capteur de l'oued est dans le tampon, le capteur limite est proche sans être dedans, Bouskoura ne touche aucune zone, chaque capteur a un pixel raster, l'oued dépasse un kilomètre. Si une assertion échoue, PostgreSQL s'arrête et le conteneur ne devient pas sain.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">H</span>La décision reste dans PostGIS</h2>
+  <div class="time"><strong>3 minutes</strong>Fichier : <span class="file">db/init/06_functions.sql</span>. C'est le cœur du projet. Python ne refait aucun ST_*.</div>
+  <h3>ensure_measurement_partition</h3>
+  <p>À partir de l'horodatage, calcule le mois UTC. Si la table <span class="file">measurements_YYYY_MM</span> n'existe pas, elle la crée. Trois partitions sont déjà dans le schéma : novembre 2026, décembre 2026, janvier 2027. Les mois suivants apparaissent à la première mesure.</p>
+  <h3>ingest_measurement, dans l'ordre</h3>
+  <ol>
+    <li>Rejette une pluie, un niveau d'eau ou des coordonnées hors de l'emprise simulée de Casablanca.</li>
+    <li>Retrouve le capteur par son code.</li>
+    <li>Construit le point 4326, le transforme en 32629, assure la partition du mois.</li>
+    <li>Lit la susceptibilité avec <span class="file">ST_Value</span>. Sans tuile, la valeur devient 0.</li>
+    <li>Insère la mesure.</li>
+    <li>Cherche un seul niveau, le plus haut qui s'applique.</li>
+    <li>Si une alerte du même niveau est déjà ouverte pour ce capteur depuis moins de dix minutes, elle n'est pas dupliquée.</li>
+    <li>Retourne l'identifiant de mesure, l'identifiant d'alerte, le niveau, et un booléen <span class="file">alert_created</span>.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Niveau</th><th>Condition spatiale</th><th>Seuils simulés</th></tr></thead>
+    <tbody>
+      <tr><td>Grave</td><td><span class="file">ST_Within</span> d'une zone critique</td><td>Pluie ≥ 35 mm et eau ≥ 1,8 m, les deux ensemble</td></tr>
+      <tr><td>Alerte</td><td><span class="file">ST_Within</span> d'une zone élevée ou critique</td><td>Pluie ≥ 20 mm, ou eau ≥ 1,2 m, ou susceptibilité ≥ 0,80 avec au moins 8 mm</td></tr>
+      <tr><td>Veille</td><td><span class="file">ST_DWithin</span> 300 m en UTM, ou intérieur d'une zone moyenne</td><td>Pluie ≥ 15 mm près d'une zone haute ou critique, ou pluie ≥ 30 mm dans une zone moyenne</td></tr>
+    </tbody>
+  </table>
+  <div class="say"><strong>À dire</strong>Aïn Sebaâ est une zone élevée dont le raster est bas. Le polygone et le pixel répondent à deux questions différentes. Le vecteur décrit un objet. Le raster décrit un champ continu. Les deux restent nécessaires.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">I</span>Le producteur</h2>
+  <div class="time"><strong>1 minute 30</strong>Fichier : <span class="file">producer/simulator.py</span>.</div>
+  <table>
+    <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">sample</span></td><td>Tire une pluie et un niveau d'eau selon le profil. Un capteur <span class="file">exposed</span> tombe souvent dans les seuils graves. Un capteur <span class="file">sheltered</span> reste bas presque tout le temps. C'est pour cela que les alertes se concentrent sur le port et l'oued.</td></tr>
+      <tr><td><span class="file">load_sensors</span></td><td>Appelle <span class="file">GET /api/sensors</span> jusqu'à obtenir les points. La position vient de PostGIS, pas d'une copie locale du CSV.</td></tr>
+      <tr><td><span class="file">connect_producer</span></td><td>Ouvre le producteur Kafka, message JSON, clé égale au code du capteur, accusés <span class="file">acks=all</span>. Réessaie tant que le broker est absent.</td></tr>
+      <tr><td><span class="file">main</span></td><td>Choisit un capteur au hasard, envoie <span class="file">event_id</span>, code, heure UTC, pluie, niveau, longitude, latitude, puis attend 2,5 secondes.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part">
+  <h2><span class="num">J</span>Le backend qui écoute</h2>
+  <div class="time"><strong>2 minutes</strong>Fichiers : <span class="file">backend/app/config.py</span>, <span class="file">db.py</span>, <span class="file">consumer.py</span>, <span class="file">main.py</span>.</div>
+  <h3>config.py</h3>
+  <p>Lit quatre variables : l'URL PostgreSQL, l'adresse Kafka, le topic, le groupe de consommateurs. Tout le reste du backend passe par l'objet <span class="file">settings</span>.</p>
+  <h3>db.py</h3>
+  <table>
+    <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">wait_for_database</span></td><td>Jusqu'à 40 essais : se connecte et compte les capteurs.</td></tr>
+      <tr><td><span class="file">open_pool</span> / <span class="file">close_pool</span></td><td>Pool d'une à huit connexions. Les lignes reviennent en dictionnaires.</td></tr>
+      <tr><td><span class="file">connection</span></td><td>Prête une connexion, valide la transaction si le bloc réussit, l'annule sinon.</td></tr>
+    </tbody>
+  </table>
+  <h3>consumer.py</h3>
+  <p><span class="file">ConsumerState</span> garde, sous un verrou, le fait d'être connecté, le nombre de mesures, le nombre d'alertes créées et la dernière erreur. Le bandeau de la carte lit cet état.</p>
+  <p><span class="file">_ingest</span> vérifie les sept champs du message et appelle <span class="file">SELECT ... FROM ingest_measurement(...)</span>.</p>
+  <p><span class="file">_listen</span> s'abonne au topic. Le commit Kafka est manuel, après le lot. Un message n'est acquitté qu'une fois la base à jour. <span class="file">_run</span> relance l'écoute après une coupure, avec trois secondes de pause. <span class="file">start</span> et <span class="file">stop</span> pilotent le thread.</p>
+  <h3>main.py</h3>
+  <div class="say"><strong>À dire</strong><span class="file">lifespan</span> ouvre le pool, démarre le consommateur, puis à l'arrêt fait l'inverse. Le middleware <span class="file">no_store</span> interdit le cache HTTP : une carte qui garderait l'ancienne réponse figerait les alertes. CORS laisse le navigateur appeler l'API.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">K</span>L'API</h2>
+  <div class="time"><strong>2 minutes</strong>Fichier : <span class="file">backend/app/routers/api.py</span>. Montrer Swagger en même temps pour deux routes seulement : <span class="file">/api/spatial/within</span> et <span class="file">/api/sensors/{code}/analysis</span>.</div>
+  <p><span class="file">_one</span> et <span class="file">_all</span> exécutent le SQL. <span class="file">_collection</span> renvoie le GeoJSON déjà construit dans PostgreSQL par <span class="file">ST_AsGeoJSON</span> et <span class="file">json_build_object</span>. L'API n'assemble pas les coordonnées en Python.</p>
+  <table>
+    <thead><tr><th>Route</th><th>Fonction</th><th>Ce qu'elle sert à la démo</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">GET /health</span></td><td><span class="file">health</span></td><td>PostGIS répond et le consommateur Kafka est connecté. Docker s'en sert.</td></tr>
+      <tr><td><span class="file">GET /meta</span></td><td><span class="file">meta</span></td><td>Les trois SRID.</td></tr>
+      <tr><td><span class="file">GET /cities</span>, <span class="file">/sensors</span>, <span class="file">/risk-zones</span>, <span class="file">/hydrography</span>, <span class="file">/alerts</span></td><td>une fonction par couche</td><td>GeoJSON des couches de la carte.</td></tr>
+      <tr><td><span class="file">GET /risk-zones/mbr</span></td><td><span class="file">risk_zone_envelopes</span></td><td>Rectangles englobants. Couche éteinte par défaut.</td></tr>
+      <tr><td><span class="file">POST /alerts/{id}/acknowledge</span></td><td><span class="file">acknowledge</span></td><td>Passe une alerte ouverte à acquittée.</td></tr>
+      <tr><td><span class="file">GET /measurements</span></td><td><span class="file">measurements</span></td><td>Dernières mesures, avec le niveau s'il y a une alerte.</td></tr>
+      <tr><td><span class="file">GET /dashboard</span></td><td><span class="file">dashboard</span></td><td>Compteurs du panneau et état Kafka.</td></tr>
+      <tr><td><span class="file">GET /sensors/{code}/analysis</span></td><td><span class="file">sensor_analysis</span></td><td>Within, Intersects, DWithin 300 m, distance, trois voisins, pixel raster, tampon de 300 m.</td></tr>
+      <tr><td><span class="file">GET /spatial/within</span></td><td><span class="file">spatial_within</span></td><td>La vue <span class="file">v_sensors_within_zones</span>.</td></tr>
+      <tr><td><span class="file">GET /spatial/dwithin</span></td><td><span class="file">spatial_dwithin</span></td><td>Capteurs à moins de N mètres d'une zone.</td></tr>
+      <tr><td><span class="file">GET /spatial/nearest</span></td><td><span class="file">spatial_nearest</span></td><td>K plus proches capteurs d'un point cliqué dans Swagger.</td></tr>
+      <tr><td><span class="file">GET</span> et <span class="file">POST /benchmark</span></td><td><span class="file">benchmark_history</span>, <span class="file">run_benchmark</span></td><td>Historique, puis appel de <span class="file">run_gist_benchmark()</span>.</td></tr>
+    </tbody>
+  </table>
+  <p>Dans la constante <span class="file">SENSORS</span>, trois jointures latérales : la zone la plus grave qui contient le point, la dernière mesure, et le pixel raster si la mesure n'a pas encore de susceptibilité. Dans <span class="file">DASHBOARD</span>, trois compteurs spatiaux : capteurs dedans, capteurs dont un tampon de 50 m intersecte une zone, capteurs à moins de 300 m d'une zone haute ou critique.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">L</span>La carte</h2>
+  <div class="time"><strong>2 minutes</strong>Fichiers : <span class="file">frontend/src/api.ts</span>, <span class="file">App.tsx</span>, <span class="file">MapPanel.tsx</span>, <span class="file">SidePanel.tsx</span>.</div>
+  <h3>types.ts et api.ts</h3>
+  <p><span class="file">types.ts</span> est le contrat JSON, plus <span class="file">formatNumber</span> et <span class="file">formatWhen</span>. <span class="file">request</span> dans <span class="file">api.ts</span> appelle le site sur le port 8080. Nginx proxifie vers le port 8000. Chaque fonction exportée vise une route du tableau précédent.</p>
+  <h3>App.tsx</h3>
+  <table>
+    <thead><tr><th>Fonction</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">initialTheme</span></td><td>Reprend le thème déjà posé sur la page.</td></tr>
+      <tr><td>effet de chargement</td><td>Huit lectures en parallèle, répétées toutes les 3 secondes. Ville, zones, oued et rectangles ne sont posés qu'une fois. Capteurs, alertes, mesures et compteurs sont remplacés à chaque tour.</td></tr>
+      <tr><td><span class="file">selectSensor</span></td><td>Mémorise le code, demande un vol de carte, ouvre l'onglet Analyse.</td></tr>
+      <tr><td><span class="file">onAcknowledge</span></td><td>Acquitte côté API, puis retire l'alerte de la liste locale.</td></tr>
+      <tr><td><span class="file">onBenchmark</span></td><td>Lance la comparaison GiST.</td></tr>
+    </tbody>
+  </table>
+  <h3>MapPanel.tsx</h3>
+  <p><span class="file">FitCity</span> cadre la carte sur Casablanca au premier chargement. <span class="file">FlyTo</span> vole vers le capteur cliqué. <span class="file">alertIcon</span> colore la pastille selon le niveau. Les géométries restent en 4326. Leaflet les pose sur les tuiles Web Mercator.</p>
+  <h3>SidePanel.tsx</h3>
+  <p><span class="file">Alerts</span>, <span class="file">Measures</span>, <span class="file">AnalysisView</span> et <span class="file">Performance</span> sont les quatre onglets. <span class="file">yes</span> affiche oui ou non pour les prédicats. L'onglet Analyse est la traduction visuelle de <span class="file">sensor_analysis</span>.</p>
+  <p><span class="file">main.tsx</span> monte l'application. <span class="file">index.html</span>, <span class="file">styles.css</span> et <span class="file">vite.config.ts</span> ne portent pas la logique métier. L'image Docker sert le build Nginx, pas le serveur de développement Vite.</p>
+</section>
+
+<section class="part">
+  <h2><span class="num">M</span>Démonstration</h2>
+  <div class="time"><strong>6 minutes</strong>Revenir sur http://localhost:8080. Parler pendant les gestes, sans lire le code.</div>
+  <ol>
+    <li>Laisser le compteur augmenter. Ouvrir l'onglet Mesures : une ligne toutes les quelques secondes, avec la susceptibilité lue sur le raster.</li>
+    <li>Attendre une alerte, ou en montrer une déjà ouverte. Elle est sur la carte et dans l'onglet Alertes. Lire la phrase de motif : elle cite la zone, la pluie et le niveau.</li>
+    <li>Cliquer <span class="file">Limite Médina est</span>, code <span class="file">CSB-EXT-01</span>. Dans le tableau, Within est non, la colonne 300 m est oui pour Port et Médina. Le disque dessiné est le tampon de 300 m. C'est le cas de la veille.</li>
+    <li>Cliquer un capteur du port, par exemple <span class="file">CSB-PORT-01</span> ou <span class="file">CSB-MED-01</span>. Within est oui sur une zone critique. Les trois voisins viennent de l'opérateur <span class="file">&lt;-&gt;</span>, la distance affichée vient de <span class="file">ST_Distance</span> en UTM.</li>
+    <li>Cliquer Bouskoura, <span class="file">CSB-BOU-01</span>. Aucune zone. C'est le témoin disjoint.</li>
+    <li>Acquitter une alerte. Elle quitte la liste. La base passe le statut à <span class="file">acknowledged</span>.</li>
+    <li>Allumer la couche des rectangles englobants. Dire que l'index compare d'abord ces rectangles, puis la géométrie réelle.</li>
+    <li>Onglet GiST, lancer la comparaison. 25&nbsp;000 points, avec et sans index, pour <span class="file">ST_Intersects</span> et pour le KNN. Lire les millisecondes et, si le temps le permet, un plan qui passe d'un parcours séquentiel à un parcours d'index.</li>
+    <li>Dans Swagger, exécuter <span class="file">GET /api/spatial/within</span>, puis <span class="file">GET /api/spatial/nearest</span> avec une longitude et une latitude de Casablanca, par exemple −7,60 et 33,59.</li>
+  </ol>
+  <div class="show"><strong>Si aucune alerte grave n'est encore là</strong>Les profils exposés finissent par en produire. Continuer avec le capteur limite et Swagger, puis revenir aux alertes. Le flux n'a pas besoin d'être mis en pause.</div>
+</section>
+
+<section class="part">
+  <h2><span class="num">N</span>Les requêtes à commenter</h2>
+  <div class="time"><strong>3 minutes</strong>Fichier : <span class="file">docs/requetes-demo.sql</span>. En lancer deux dans psql si la démo carte a déjà montré le reste. Les dix requêtes du fichier ont chacune un rôle de cours.</div>
+  <table>
+    <thead><tr><th></th><th>Requête</th><th>Phrase</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="file">spatial_reference_choice</span></td><td>Trois rôles : stocker, mesurer, afficher.</td></tr>
+      <tr><td>2</td><td><span class="file">v_sensors_within_zones</span></td><td>Le point est dans l'intérieur du polygone.</td></tr>
+      <tr><td>3</td><td><span class="file">CSB-EXT-01</span></td><td>Within faux, DWithin 300 m vrai, distance en mètres.</td></tr>
+      <tr><td>4</td><td>Aire, périmètre, longueur</td><td>Toujours <span class="file">geom_utm</span>, jamais les degrés.</td></tr>
+      <tr><td>5</td><td><span class="file">CSB-OUD-01</span></td><td>Le capteur de l'oued est dans le tampon de 400 m.</td></tr>
+      <tr><td>6</td><td><span class="file">v_raster_at_sensors</span></td><td>Le phénomène continu, lu au droit du point.</td></tr>
+      <tr><td>7</td><td><span class="file">v_mbr_risk_zones</span></td><td>Le rectangle englobant, base de l'index.</td></tr>
+      <tr><td>8</td><td>KNN autour de <span class="file">CSB-PORT-01</span></td><td><span class="file">ORDER BY geom &lt;-&gt; geom LIMIT 3</span> s'appuie sur le GiST.</td></tr>
+      <tr><td>9</td><td><span class="file">EXPLAIN</span> sur <span class="file">ST_Intersects</span></td><td>Le plan dit si l'index est choisi. Sur un petit jeu, il ne l'est pas toujours.</td></tr>
+      <tr><td>10</td><td><span class="file">benchmark_runs</span></td><td>La même requête, chiffrée avec et sans GiST, sur 25&nbsp;000 points.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part">
+  <h2><span class="num">O</span>Autour, puis la fin</h2>
+  <div class="time"><strong>1 minute 30</strong>Nommer les fichiers sans les ouvrir tous.</div>
+  <h3>QGIS</h3>
+  <p><span class="file">qgis/README.md</span>. Connexion PostGIS locale, couches <span class="file">geom</span> en 4326, raster en 32629. QGIS reprojette à l'affichage. Les vues sont le contrat stable. Il n'y a pas de fichier de projet QGIS dans le dépôt, parce qu'une connexion locale dépend du mot de passe de la machine.</p>
+  <h3>Import de démonstration</h3>
+  <p><span class="file">scripts/import_geojson.ps1</span> utilise <span class="file">ogr2ogr</span>. Les zones vont dans une table de staging en 4326. L'hydrographie va dans une table de staging reprojetée en 32629 avec <span class="file">-t_srs</span>. <span class="file">scripts/psql.ps1</span> ouvre simplement le client dans le conteneur.</p>
+  <h3>Phrase de clôture</h3>
+  <div class="say"><strong>À dire</strong>Le simulateur choisit des valeurs. Kafka transporte le message. Le consommateur appelle une seule fonction SQL. Cette fonction écrit la mesure, lit le raster, applique Within et DWithin, et ouvre au plus une alerte. L'API republie le GeoJSON. La carte le relit toutes les trois secondes. Toute la décision géographique reste dans PostGIS.</div>
+  <h3>Questions auxquelles le plan a déjà répondu</h3>
+  <ul>
+    <li>Pourquoi deux géométries par entité : une pour l'échange GPS, une pour les mètres.</li>
+    <li>Pourquoi la zone de l'oued n'est pas dessinée à la main : c'est un tampon de 400 m.</li>
+    <li>Pourquoi une alerte n'est pas une clé étrangère vers la zone du capteur : l'appartenance se calcule, et le niveau dépend aussi de la pluie, de l'eau et du pixel.</li>
+    <li>Pourquoi le commit Kafka est manuel : le message n'est acquitté qu'après l'écriture en base.</li>
+    <li>Pourquoi le benchmark existe : sur les quelques capteurs réels du jeu, le planificateur peut ignorer l'index. Les 25&nbsp;000 points rendent le gain visible.</li>
+  </ul>
+</section>
+
+</body>
+</html>
