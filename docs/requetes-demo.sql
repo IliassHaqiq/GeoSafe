@@ -16,7 +16,7 @@ SELECT
     ST_DWithin(s.geom_utm, z.geom_utm, 300) AS within_300m,
     ROUND(ST_Distance(s.geom_utm, z.geom_utm)::numeric, 1) AS distance_m
 FROM sensors s
-JOIN risk_zones z ON z.name = 'Port et Médina'
+JOIN risk_zones z ON z.name = 'Sidi Belyout'
 WHERE s.code = 'CSB-EXT-01';
 
 -- Métrique en mètres, jamais en degrés

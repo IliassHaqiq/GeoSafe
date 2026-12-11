@@ -62,7 +62,7 @@ BEGIN
         RAISE EXCEPTION 'Capteur inconnu : %', p_sensor_code USING ERRCODE = '22023';
     END IF;
 
-    -- Même enchaînement que le chargement CSV du cours.
+    
     v_geom := ST_SetSRID(ST_MakePoint(p_longitude, p_latitude), 4326);
     v_utm := ST_Transform(v_geom, 32629);
     PERFORM ensure_measurement_partition(p_recorded_at);

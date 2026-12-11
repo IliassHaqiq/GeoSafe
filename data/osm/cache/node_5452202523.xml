@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2957803 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <way id="569422457" visible="true" version="1" changeset="57154654" timestamp="2018-03-13T18:55:08Z" user="johnparis" uid="2126146">
+  <nd ref="5452202525"/>
+  <nd ref="5452202523"/>
+  <tag k="layer" v="-1"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="tunnel" v="culvert"/>
+  <tag k="waterway" v="river"/>
+ </way>
+ <way id="1171494969" visible="true" version="1" changeset="135962263" timestamp="2023-05-11T06:44:24Z" user="nona mostafa" uid="9515203">
+  <nd ref="5452202523"/>
+  <nd ref="10136557155"/>
+  <nd ref="5452202522"/>
+  <nd ref="5452202521"/>
+  <nd ref="5452202520"/>
+  <nd ref="5452202519"/>
+  <nd ref="5452202518"/>
+  <nd ref="5452202517"/>
+  <nd ref="10136557154"/>
+  <nd ref="5452202516"/>
+  <nd ref="5452202515"/>
+  <nd ref="5452202514"/>
+  <nd ref="5452202513"/>
+  <nd ref="5452202512"/>
+  <nd ref="5452202511"/>
+  <nd ref="5452202510"/>
+  <nd ref="5452202509"/>
+  <nd ref="5452202508"/>
+  <nd ref="5452202507"/>
+  <nd ref="5452202506"/>
+  <nd ref="5452202505"/>
+  <nd ref="10136557156"/>
+  <nd ref="5452202504"/>
+  <nd ref="5452202503"/>
+  <nd ref="5452202502"/>
+  <nd ref="10136557117"/>
+  <nd ref="10136557118"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

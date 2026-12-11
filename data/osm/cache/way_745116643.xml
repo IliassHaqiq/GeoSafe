@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2998303 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="5452160381" visible="true" version="2" changeset="77038932" timestamp="2019-11-13T21:13:16Z" user="Tzene19" uid="10228239" lat="33.5314815" lon="-7.6627225"/>
+ <node id="5452160382" visible="true" version="2" changeset="77038932" timestamp="2019-11-13T21:13:16Z" user="Tzene19" uid="10228239" lat="33.5315944" lon="-7.6628566"/>
+ <node id="5452160383" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5316633" lon="-7.6629703"/>
+ <node id="5452160384" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5318225" lon="-7.6631520"/>
+ <node id="5452160385" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5319509" lon="-7.6632660"/>
+ <node id="5452160386" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5321050" lon="-7.6634262"/>
+ <node id="5452160387" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5322976" lon="-7.6635248"/>
+ <node id="5452160388" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5325313" lon="-7.6635464"/>
+ <node id="5452160389" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5327008" lon="-7.6635464"/>
+ <node id="5452160390" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5328703" lon="-7.6635464"/>
+ <node id="5452160391" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5331657" lon="-7.6635218"/>
+ <node id="5452160392" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5337923" lon="-7.6634786"/>
+ <node id="5452160393" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5340235" lon="-7.6634540"/>
+ <node id="5452160394" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5341956" lon="-7.6634016"/>
+ <node id="5452160395" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5346630" lon="-7.6632229"/>
+ <node id="5452160396" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5348196" lon="-7.6631027"/>
+ <node id="5452160397" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5349686" lon="-7.6629703"/>
+ <node id="5452160398" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5351586" lon="-7.6626745"/>
+ <node id="5452160399" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5352819" lon="-7.6624650"/>
+ <node id="5452160400" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5354514" lon="-7.6624095"/>
+ <node id="5452160401" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:52Z" user="red0" uid="2316042" lat="33.5356415" lon="-7.6623664"/>
+ <node id="5452160402" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5359753" lon="-7.6623386"/>
+ <node id="5452160403" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5361166" lon="-7.6623356"/>
+ <node id="5452160404" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5364248" lon="-7.6622647"/>
+ <node id="5452160405" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5367843" lon="-7.6622154"/>
+ <node id="5452160406" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5371464" lon="-7.6622216"/>
+ <node id="5452160407" visible="true" version="1" changeset="56857746" timestamp="2018-03-03T21:23:53Z" user="red0" uid="2316042" lat="33.5373467" lon="-7.6622123"/>
+ <way id="745116643" visible="true" version="1" changeset="77038932" timestamp="2019-11-13T21:13:16Z" user="Tzene19" uid="10228239">
+  <nd ref="5452160381"/>
+  <nd ref="5452160382"/>
+  <nd ref="5452160383"/>
+  <nd ref="5452160384"/>
+  <nd ref="5452160385"/>
+  <nd ref="5452160386"/>
+  <nd ref="5452160387"/>
+  <nd ref="5452160388"/>
+  <nd ref="5452160389"/>
+  <nd ref="5452160390"/>
+  <nd ref="5452160391"/>
+  <nd ref="5452160392"/>
+  <nd ref="5452160393"/>
+  <nd ref="5452160394"/>
+  <nd ref="5452160395"/>
+  <nd ref="5452160396"/>
+  <nd ref="5452160397"/>
+  <nd ref="5452160398"/>
+  <nd ref="5452160399"/>
+  <nd ref="5452160400"/>
+  <nd ref="5452160401"/>
+  <nd ref="5452160402"/>
+  <nd ref="5452160403"/>
+  <nd ref="5452160404"/>
+  <nd ref="5452160405"/>
+  <nd ref="5452160406"/>
+  <nd ref="5452160407"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

@@ -16,7 +16,7 @@ Le sujet impose déjà les briques. Le cours dit comment les utiliser, et surtou
 | Python + FastAPI | Consommateur et API | Le consommateur ne recalcule pas la topologie : il appelle `ingest_measurement()`. FastAPI publie le GeoJSON et la documentation OpenAPI. |
 | React + TypeScript + Leaflet | Carte et tableau de bord | Leaflet consomme du GeoJSON en WGS84, le même SRID que le GPS. TypeScript garde le contrat de l'API explicite. |
 | QGIS | Vérification SIG | Le cours sépare la carte web de l'atelier SIG. QGIS ouvre les mêmes tables et les mêmes vues. |
-| Docker | Un seul environnement | PostGIS, Kafka, l'API, le producteur et le site démarrent ensemble. |
+| Docker | Un seul environnement | Kafka, l'API, le producteur et le site démarrent ensemble. PostgreSQL reste celui du PC (pgAdmin, port 5433). |
 
 Deux outils du plan de cours ne sont pas déployés, volontairement.
 
@@ -51,20 +51,19 @@ cd C:\Users\ilias\Documents\GeoSafe
 docker compose up --build
 ```
 
-Le premier lancement télécharge les images et exécute les scripts SQL. Compter plusieurs minutes.
+Le premier lancement télécharge les images. Compter plusieurs minutes. PostgreSQL n'est pas dans Docker : c'est l'instance du PC, visible dans pgAdmin.
 
 | Service | Adresse |
 | --- | --- |
 | Carte | http://localhost:8080 |
 | API et Swagger | http://localhost:8000/docs |
-| PostgreSQL | `localhost:5432`, base `geosafe`, utilisateur `geosafe`, mot de passe `geosafe` |
+| PostgreSQL | `localhost:5433`, base `geosafe`, utilisateur `postgres`, mot de passe `admin` |
 | Kafka | `localhost:9092` |
 
-Pour rejouer le chargement initial :
+Pour rejouer le chargement initial dans cette instance :
 
 ```powershell
-docker compose down -v
-docker compose up --build
+.\scripts\init_db.ps1
 ```
 
 Les journaux Kafka restent dans le conteneur. Un volume Docker Desktop empêche le formatage KRaft. Les mesures simulées n'ont pas besoin d'être conservées après un redémarrage du broker.
@@ -74,8 +73,8 @@ Les journaux Kafka restent dans le conteneur. Un volume Docker Desktop empêche 
 1. Ouvrir http://localhost:8080. Le producteur publie une mesure toutes les 2,5 secondes.
 2. L'onglet **Mesures** se remplit. Le compteur du bandeau augmente.
 3. Un capteur en zone critique ou élevée finit par ouvrir une alerte. Elle est sur la carte et dans l'onglet **Alertes**.
-4. Cliquer le capteur `Limite Médina est` (`CSB-EXT-01`) : `ST_Within` est faux, `ST_DWithin` à 300 m est vrai.
-5. Cliquer `Bouskoura` : aucune zone, capteur témoin.
+4. Cliquer le capteur `Limite Sidi Belyout` (`CSB-EXT-01`) : `ST_Within` de Sidi Belyout est faux, `ST_DWithin` à 300 m est vrai.
+5. Cliquer `Bouskoura` : hors de la commune, aucune zone, capteur témoin.
 6. L'onglet **GiST** lance la comparaison sur 25 000 points.
 7. Dans Swagger, essayer `GET /api/spatial/within`, `GET /api/spatial/dwithin` et `GET /api/spatial/nearest`.
 
@@ -91,7 +90,7 @@ Une seule alerte par mesure, la plus haute. Une alerte déjà ouverte pour le m�
 | Alerte | `ST_Within` d'une zone élevée ou critique, et pluie ≥ 20 mm, ou eau ≥ 1,2 m, ou susceptibilité ≥ 0,80 avec au moins 8 mm |
 | Veille | à moins de 300 m (UTM) d'une zone élevée ou critique avec pluie ≥ 15 mm, ou `ST_Within` d'une zone moyenne avec pluie ≥ 30 mm |
 
-La susceptibilité vient de `ST_Value` sur le raster continu. Elle est forte le long de l'oued simulé et autour du port, faible sur l'intérieur est. Les polygones restent nécessaires : Aïn Sebaâ est une zone élevée dont le raster est bas.
+La susceptibilité vient de `ST_Value` sur le raster continu. Elle est forte le long de l'oued Bouskoura et autour du port, faible sur les plateaux et à l'est. Les polygones restent nécessaires : Aïn Sebaâ — Hay Mohammadi est une zone élevée dont le raster est bas.
 
 ## QGIS
 
@@ -99,4 +98,4 @@ Voir `qgis/README.md`.
 
 ## Régénérer les géométries
 
-`db/generate_reference_data.py` réécrit le CSV, les GeoJSON et les scripts SQL 03 à 05. Ensuite seulement, recréer le volume PostgreSQL.
+`db/generate_reference_data.py` réécrit le CSV, les GeoJSON et les scripts SQL 03 à 05. Ensuite seulement, relancer `.\scripts\init_db.ps1`.

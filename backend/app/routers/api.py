@@ -1,7 +1,8 @@
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
 
 from app.consumer import state
 from app.db import connection
+from app.live import hub
 
 router = APIRouter(prefix="/api")
 
@@ -175,6 +176,20 @@ SELECT
     ) AS dwithin_count,
     (SELECT MAX(recorded_at) FROM measurements) AS last_measurement_at
 """
+
+
+@router.websocket("/live")
+async def live(websocket: WebSocket):
+    await websocket.accept()
+    queue = hub.attach()
+    try:
+        while True:
+            event = await queue.get()
+            await websocket.send_json(event)
+    except WebSocketDisconnect:
+        return
+    finally:
+        hub.detach(queue)
 
 
 @router.get("/health")

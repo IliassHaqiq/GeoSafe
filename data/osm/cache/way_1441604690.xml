@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2974182 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="5452202482" visible="true" version="1" changeset="56858485" timestamp="2018-03-03T22:10:49Z" user="red0" uid="2316042" lat="33.5072049" lon="-7.6704402"/>
+ <node id="5476214348" visible="true" version="1" changeset="57154062" timestamp="2018-03-13T18:33:37Z" user="johnparis" uid="2126146" lat="33.5071077" lon="-7.6703634"/>
+ <node id="5476214349" visible="true" version="1" changeset="57154062" timestamp="2018-03-13T18:33:37Z" user="johnparis" uid="2126146" lat="33.5067669" lon="-7.6698974"/>
+ <node id="13227506642" visible="true" version="1" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831" lat="33.5067457" lon="-7.6697261"/>
+ <node id="13227506643" visible="true" version="1" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831" lat="33.5072689" lon="-7.6705131"/>
+ <way id="1441604690" visible="true" version="1" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831">
+  <nd ref="13227506643"/>
+  <nd ref="5452202482"/>
+  <nd ref="5476214348"/>
+  <nd ref="5476214349"/>
+  <nd ref="13227506642"/>
+  <tag k="layer" v="-1"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="name:fr" v="Oued Bouskoura"/>
+  <tag k="tunnel" v="culvert"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

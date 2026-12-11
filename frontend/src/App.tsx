@@ -10,19 +10,24 @@ import {
   getMeasurements,
   getSensors,
   getZones,
+  liveSocketUrl,
   runBenchmark,
 } from "./api";
-import MapPanel from "./components/MapPanel";
-import SidePanel from "./components/SidePanel";
 import type {
   AlertProps,
   Analysis,
   BenchmarkRow,
+  CityProps,
   Dashboard,
   GeoCollection,
+  HydroProps,
+  LiveEvent,
   Measurement,
+  SensorProps,
+  ZoneProps,
 } from "./types";
-import type { CityProps, HydroProps, SensorProps, ZoneProps } from "./types";
+import MapPanel from "./components/MapPanel";
+import SidePanel from "./components/SidePanel";
 
 type Tab = "alerts" | "measures" | "analysis" | "perf";
 export type Theme = "dark" | "light";
@@ -60,6 +65,9 @@ export default function App() {
   const [benchmarkRunning, setBenchmarkRunning] = useState(false);
   const [benchmarkError, setBenchmarkError] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [stream, setStream] = useState<"connecting" | "open" | "closed">("connecting");
+  const [flash, setFlash] = useState<{ code: string; token: number } | null>(null);
+  const [freshId, setFreshId] = useState<number | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -68,40 +76,143 @@ export default function App() {
 
   useEffect(() => {
     let stop = false;
-    async function load() {
-      try {
-        const [nextCities, nextZones, nextHydro, nextMbr, nextSensors, nextAlerts, nextMeasures, nextDash] =
-          await Promise.all([
-            getCities(),
-            getZones(),
-            getHydro(),
-            getMbr(),
-            getSensors(),
-            getAlerts(),
-            getMeasurements(),
-            getDashboard(),
-          ]);
+    Promise.all([getCities(), getZones(), getHydro(), getMbr()])
+      .then(([nextCities, nextZones, nextHydro, nextMbr]) => {
         if (stop) return;
-        setCities((current) => current ?? nextCities);
-        setZones((current) => current ?? nextZones);
-        setHydro((current) => current ?? nextHydro);
-        setMbr((current) => current ?? nextMbr);
-        setSensors(nextSensors);
-        setAlerts(nextAlerts);
-        setMeasurements(nextMeasures);
-        setDashboard(nextDash);
-        setError(null);
-      } catch (err) {
-        if (!stop) setError(err instanceof Error ? err.message : "API indisponible");
-      }
-    }
-    load();
-    const timer = window.setInterval(load, 3000);
+        setCities(nextCities);
+        setZones(nextZones);
+        setHydro(nextHydro);
+        setMbr(nextMbr);
+      })
+      .catch((err: unknown) => {
+        if (!stop) setError(err instanceof Error ? err.message : "Carte indisponible");
+      });
     return () => {
       stop = true;
-      window.clearInterval(timer);
     };
   }, []);
+
+  useEffect(() => {
+    let stop = false;
+    let socket: WebSocket | null = null;
+    let retry = 1000;
+    let timer = 0;
+
+    function apply(event: LiveEvent) {
+      setMeasurements((current) => {
+        if (current.some((item) => item.id === event.measurement.id)) return current;
+        return [event.measurement, ...current].slice(0, 18);
+      });
+      setSensors((current) => {
+        if (!current) return current;
+        return {
+          ...current,
+          features: current.features.map((feature) =>
+            feature.properties.code === event.measurement.sensor_code
+              ? {
+                  ...feature,
+                  properties: {
+                    ...feature.properties,
+                    rainfall_mm: event.measurement.rainfall_mm,
+                    water_level_m: event.measurement.water_level_m,
+                    susceptibility: event.measurement.susceptibility,
+                    recorded_at: event.measurement.recorded_at,
+                  },
+                }
+              : feature,
+          ),
+        };
+      });
+      if (event.alert && event.geometry) {
+        const alert = event.alert;
+        setAlerts((current) => {
+          const feature = { type: "Feature" as const, geometry: event.geometry, properties: alert };
+          if (!current) return { type: "FeatureCollection", features: [feature] };
+          if (current.features.some((item) => item.properties.id === alert.id)) return current;
+          return { ...current, features: [feature, ...current.features] };
+        });
+      }
+      setDashboard((current) => {
+        if (!current) return current;
+        return {
+          ...current,
+          ...event.counts,
+          last_measurement_at: event.measurement.recorded_at,
+          kafka: event.kafka,
+        };
+      });
+      setFreshId(event.measurement.id);
+      const token = Date.now();
+      setFlash({ code: event.measurement.sensor_code, token });
+      window.setTimeout(() => {
+        setFlash((current) => (current?.token === token ? null : current));
+      }, 1200);
+    }
+
+    async function snapshot(): Promise<Set<number>> {
+      const [nextSensors, nextAlerts, nextMeasures, nextDash] = await Promise.all([
+        getSensors(),
+        getAlerts(),
+        getMeasurements(),
+        getDashboard(),
+      ]);
+      if (stop) return new Set();
+      setSensors(nextSensors);
+      setAlerts(nextAlerts);
+      setMeasurements(nextMeasures);
+      setDashboard(nextDash);
+      setError(null);
+      return new Set(nextMeasures.map((item) => item.id));
+    }
+
+    function connect() {
+      if (stop) return;
+      setStream("connecting");
+      const ws = new WebSocket(liveSocketUrl());
+      socket = ws;
+      let ready = false;
+      const buffered: LiveEvent[] = [];
+      ws.onopen = () => {
+        retry = 1000;
+        snapshot()
+          .then((known) => {
+            if (stop || socket !== ws) return;
+            ready = true;
+            setStream("open");
+            for (const event of buffered) {
+              if (!known.has(event.measurement.id)) apply(event);
+            }
+            buffered.length = 0;
+          })
+          .catch((err: unknown) => {
+            if (!stop) setError(err instanceof Error ? err.message : "API indisponible");
+          });
+      };
+      ws.onmessage = (message) => {
+        const event = JSON.parse(String(message.data)) as LiveEvent;
+        if (event.type !== "measurement") return;
+        if (!ready) buffered.push(event);
+        else apply(event);
+      };
+      ws.onerror = () => ws.close();
+      ws.onclose = () => {
+        if (stop || socket !== ws) return;
+        setStream("closed");
+        timer = window.setTimeout(connect, retry);
+        retry = Math.min(retry * 2, 8000);
+      };
+    }
+
+    connect();
+    return () => {
+      stop = true;
+      window.clearTimeout(timer);
+      socket?.close();
+    };
+  }, []);
+
+  const selectedReading = sensors?.features.find((feature) => feature.properties.code === selected)?.properties
+    .recorded_at;
 
   useEffect(() => {
     if (!selected) {
@@ -119,7 +230,7 @@ export default function App() {
     return () => {
       stop = true;
     };
-  }, [selected, dashboard?.measurements_15min]);
+  }, [selected, selectedReading]);
 
   function selectSensor(code: string, lat: number, lon: number) {
     setSelected(code);
@@ -128,6 +239,7 @@ export default function App() {
   }
 
   async function onAcknowledge(id: number) {
+    const level = alerts?.features.find((feature) => feature.properties.id === id)?.properties.level;
     try {
       await acknowledgeAlert(id);
       setAlerts((current) =>
@@ -135,6 +247,16 @@ export default function App() {
           ? { ...current, features: current.features.filter((feature) => feature.properties.id !== id) }
           : current,
       );
+      setDashboard((current) => {
+        if (!current || !level) return current;
+        return {
+          ...current,
+          open_alerts: Math.max(0, current.open_alerts - 1),
+          watch: level === "watch" ? Math.max(0, current.watch - 1) : current.watch,
+          warning: level === "warning" ? Math.max(0, current.warning - 1) : current.warning,
+          severe: level === "severe" ? Math.max(0, current.severe - 1) : current.severe,
+        };
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Acquittement impossible");
     }
@@ -165,7 +287,7 @@ export default function App() {
           </span>
           <div>
             <h1>GeoSafe Maroc</h1>
-            <p>Surveillance simulée des risques d'inondation — Casablanca</p>
+            <p>Risques d'inondation — Casablanca, limite communale réelle</p>
           </div>
         </div>
         <div className="pipeline" aria-label="Chaîne de traitement">
@@ -175,16 +297,16 @@ export default function App() {
           <i>→</i>
           <span>PostGIS</span>
           <i>→</i>
-          <span>ST_*</span>
+          <span className={stream === "open" ? "hot" : ""}>WebSocket</span>
           <i>→</i>
           <span>Carte</span>
         </div>
         <div className="topbar-actions">
-          <div className={`live${kafka?.connected ? " on" : ""}`}>
-            {kafka?.connected ? (
+          <div className={`live${stream === "open" && kafka?.connected ? " on" : ""}`}>
+            {stream === "open" && kafka?.connected ? (
               <>
                 <b>{kafka.ingested}</b>
-                <span>mesures reçues</span>
+                <span>en direct</span>
               </>
             ) : (
               "Flux en connexion"
@@ -221,6 +343,7 @@ export default function App() {
           alerts={alerts}
           buffer={layers.buffer ? analysis?.buffer_300m ?? null : null}
           selected={selected}
+          flash={flash?.code ?? null}
           focus={focus}
           layers={layers}
           onToggle={(key) => setLayers((current) => ({ ...current, [key]: !current[key] }))}
@@ -232,6 +355,7 @@ export default function App() {
           dashboard={dashboard}
           alerts={alerts}
           measurements={measurements}
+          freshId={freshId}
           analysis={analysis}
           selected={selected}
           benchmark={benchmark}
@@ -243,8 +367,9 @@ export default function App() {
         />
       </main>
       <p className="disclaimer">
-        Mesures, seuils et zones simulés. Prototype académique : ce n'est pas un système officiel de prévention des
-        inondations. Stockage EPSG:4326, calculs métriques EPSG:32629.
+        Limite communale et arrondissements : OpenStreetMap. Niveaux calés sur les axes de crue connus
+        (oued Bouskoura, médina et port, quartiers bas). Les mesures restent simulées. Ce n'est pas une carte
+        officielle de prévention. Stockage EPSG:4326, calculs métriques EPSG:32629.
       </p>
     </div>
   );

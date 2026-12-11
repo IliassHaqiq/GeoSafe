@@ -2,7 +2,7 @@
 # Écrit une table de staging. Ne remplace pas les tables déjà chargées au démarrage.
 # Nécessite GDAL (OSGeo4W ou QGIS).
 
-$pg = 'PG:host=localhost port=5432 dbname=geosafe user=geosafe password=geosafe'
+$pg = 'PG:host=localhost port=5433 dbname=geosafe user=postgres password=admin'
 
 ogr2ogr -f PostgreSQL $pg "data/geojson/risk_zones.geojson" `
   -nln import_risk_zones_geojson `

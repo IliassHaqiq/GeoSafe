@@ -59,3 +59,8 @@ export function acknowledgeAlert(id: number) {
 export function runBenchmark() {
   return request<BenchmarkRow[]>("/api/benchmark", { method: "POST" });
 }
+
+export function liveSocketUrl() {
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${window.location.host}/api/live`;
+}

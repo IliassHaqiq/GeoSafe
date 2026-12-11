@@ -31,19 +31,21 @@ INTERVAL = float(os.environ.get("INTERVAL_SECONDS", "2.5"))
 def sample(profile: str) -> tuple[float, float]:
     #tirage aléatoire entre 0 et 1
     roll = random.random()
-    #capteur est exposé
+    #capteur est exposé valeur haute 
     if profile == "exposed":
         if roll < 0.25:
             return round(random.uniform(1, 10), 1), round(random.uniform(0.2, 0.8), 2)
         if roll < 0.65:
             return round(random.uniform(18, 34), 1), round(random.uniform(0.9, 1.7), 2)
         return round(random.uniform(36, 72), 1), round(random.uniform(1.8, 3.1), 2)
+    #Capteur caché valeur haute
     if profile == "moderate":
         if roll < 0.45:
             return round(random.uniform(0, 8), 1), round(random.uniform(0.2, 0.7), 2)
         if roll < 0.80:
             return round(random.uniform(16, 32), 1), round(random.uniform(0.6, 1.3), 2)
         return round(random.uniform(33, 55), 1), round(random.uniform(1.2, 2.2), 2)
+    #Capteur caché valeur basse
     if roll < 0.82:
         return round(random.uniform(0, 6), 1), round(random.uniform(0.1, 0.5), 2)
     if roll < 0.97:

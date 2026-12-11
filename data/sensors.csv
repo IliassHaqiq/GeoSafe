@@ -1,17 +1,17 @@
 code,name,profile,latitude,longitude,installed_on
-CSB-MED-01,Médina,exposed,33.5990,-7.6120,2024-03-12
-CSB-PORT-01,Port de Casablanca,exposed,33.6050,-7.6000,2024-03-12
-CSB-SBE-01,Sidi Belyout,exposed,33.5950,-7.6180,2024-06-01
-CSB-OUD-01,Oued Bouskoura aval,exposed,33.5700,-7.6000,2024-04-18
-CSB-OUD-02,Oued Bouskoura amont,exposed,33.5400,-7.6250,2024-04-18
-CSB-ASB-01,Aïn Sebaâ,exposed,33.6050,-7.5300,2024-05-02
-CSB-SMO-01,Sidi Moumen,moderate,33.5880,-7.5450,2024-05-20
-CSB-BER-01,Sidi Bernoussi,moderate,33.6200,-7.4950,2024-07-11
-CSB-BER-02,Bernoussi est,sheltered,33.6350,-7.4800,2025-01-09
-CSB-ADI-01,Aïn Diab,moderate,33.5820,-7.6750,2024-08-22
-CSB-HHA-01,Hay Hassani,moderate,33.5580,-7.6750,2024-09-03
-CSB-ANF-01,Anfa,sheltered,33.5820,-7.6420,2024-10-15
-CSB-MAA-01,Maarif,sheltered,33.5750,-7.6400,2024-10-15
-CSB-CIL-01,CIL,moderate,33.5880,-7.6480,2025-02-01
-CSB-EXT-01,Limite Médina est,moderate,33.6000,-7.5720,2025-03-19
-CSB-BOU-01,Bouskoura,sheltered,33.5000,-7.6600,2025-04-07
+CSB-MED-01,Médina,exposed,33.6011,-7.6181,2024-03-12
+CSB-PORT-01,Port de Casablanca,exposed,33.6068,-7.6061,2024-03-12
+CSB-HHA-01,Hay Hassani,exposed,33.5075,-7.6711,2024-09-03
+CSB-ACH-01,Aïn Chock,exposed,33.4998,-7.6715,2024-04-18
+CSB-ASB-01,Aïn Sebaâ,exposed,33.5991,-7.5542,2024-05-02
+CSB-BER-01,Sidi Bernoussi,moderate,33.6398,-7.5024,2024-07-11
+CSB-SMO-01,Sidi Moumen,exposed,33.5887,-7.5200,2024-05-20
+CSB-MLR-01,Moulay Rachid,moderate,33.5620,-7.5554,2024-11-02
+CSB-BMS-01,Ben M'sick,moderate,33.5310,-7.5551,2024-12-01
+CSB-AFI-01,Al Fida,moderate,33.5704,-7.5981,2025-01-15
+CSB-ANF-01,Anfa,sheltered,33.5973,-7.6522,2024-10-15
+CSB-MAA-01,Maârif,sheltered,33.5667,-7.6289,2024-10-15
+CSB-EXT-01,Limite Sidi Belyout,moderate,33.5830,-7.6274,2025-03-19
+CSB-OUD-02,Oued Bouskoura amont,exposed,33.4961,-7.6699,2024-04-18
+CSB-OUD-01,Oued Bouskoura aval,exposed,33.5361,-7.6623,2024-04-18
+CSB-BOU-01,Bouskoura,sheltered,33.4480,-7.7000,2025-04-07

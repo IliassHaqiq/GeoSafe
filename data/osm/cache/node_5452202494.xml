@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2900479 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <way id="1441604676" visible="true" version="1" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831">
+  <nd ref="13227477093"/>
+  <nd ref="13227477092"/>
+  <nd ref="5452202494"/>
+  <tag k="layer" v="-1"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="name:fr" v="Oued Bouskoura"/>
+  <tag k="tunnel" v="culvert"/>
+  <tag k="waterway" v="river"/>
+ </way>
+ <way id="1441604689" visible="true" version="1" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831">
+  <nd ref="5452202494"/>
+  <nd ref="5452202493"/>
+  <nd ref="5452202492"/>
+  <nd ref="5452202491"/>
+  <nd ref="5452202490"/>
+  <nd ref="5452202489"/>
+  <nd ref="5452202488"/>
+  <nd ref="5452202487"/>
+  <nd ref="5452202486"/>
+  <nd ref="5452202485"/>
+  <nd ref="5452202484"/>
+  <nd ref="5452202483"/>
+  <nd ref="13227506643"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="name:fr" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

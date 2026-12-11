@@ -632,6 +632,22 @@ details.card pre {
 .ping.watch { color: var(--medium); }
 .ping.warning { color: var(--high); }
 .ping.severe { color: var(--critical); }
+.ping.live { color: var(--live); animation-duration: 0.9s; }
+
+.pipeline span.hot {
+  color: var(--text);
+  background: color-mix(in srgb, var(--live) 16%, transparent);
+}
+
+.measure.fresh {
+  border-color: var(--live);
+  animation: arrive 0.55s ease;
+}
+
+@keyframes arrive {
+  from { transform: translateY(-8px); opacity: 0.35; }
+  to { transform: none; opacity: 1; }
+}
 
 @keyframes pulse {
   70% { box-shadow: 0 0 0 8px transparent; }

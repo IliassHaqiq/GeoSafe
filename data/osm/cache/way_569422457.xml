@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2998375 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <node id="5452202523" visible="true" version="1" changeset="56858485" timestamp="2018-03-03T22:10:50Z" user="red0" uid="2316042" lat="33.4948249" lon="-7.6696050"/>
+ <node id="5452202525" visible="true" version="1" changeset="56858485" timestamp="2018-03-03T22:10:50Z" user="red0" uid="2316042" lat="33.4936858" lon="-7.6693285"/>
+ <way id="569422457" visible="true" version="1" changeset="57154654" timestamp="2018-03-13T18:55:08Z" user="johnparis" uid="2126146">
+  <nd ref="5452202525"/>
+  <nd ref="5452202523"/>
+  <tag k="layer" v="-1"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="tunnel" v="culvert"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

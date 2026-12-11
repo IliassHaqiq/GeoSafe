@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2570264 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <way id="556161437" visible="true" version="4" changeset="128573347" timestamp="2022-11-06T23:06:58Z" user="alain2003" uid="578772">
+  <nd ref="5365132756"/>
+  <nd ref="5365132751"/>
+  <nd ref="5365132750"/>
+  <nd ref="5365132749"/>
+  <nd ref="5365132748"/>
+  <nd ref="5365132747"/>
+  <nd ref="5365132746"/>
+  <nd ref="5365132743"/>
+  <nd ref="5365132742"/>
+  <nd ref="5365132741"/>
+  <nd ref="5365132740"/>
+  <nd ref="5365132739"/>
+  <nd ref="5365132738"/>
+  <nd ref="5365132737"/>
+  <nd ref="5365132736"/>
+  <nd ref="5365132735"/>
+  <nd ref="5365118002"/>
+  <tag k="name" v="Oued Bousekoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+ <way id="569422458" visible="true" version="10" changeset="173173977" timestamp="2025-10-12T10:52:32Z" user="Youness_ss" uid="22338831">
+  <nd ref="13227506642"/>
+  <nd ref="5452202481"/>
+  <nd ref="5452202480"/>
+  <nd ref="5452202479"/>
+  <nd ref="5452202478"/>
+  <nd ref="5452202477"/>
+  <nd ref="5452202476"/>
+  <nd ref="5452202475"/>
+  <nd ref="5452202474"/>
+  <nd ref="5452202473"/>
+  <nd ref="5452202472"/>
+  <nd ref="5452202471"/>
+  <nd ref="5452202470"/>
+  <nd ref="5452202469"/>
+  <nd ref="5452202468"/>
+  <nd ref="5452202467"/>
+  <nd ref="5452202466"/>
+  <nd ref="5452202465"/>
+  <nd ref="5452202464"/>
+  <nd ref="5452202463"/>
+  <nd ref="5452202462"/>
+  <nd ref="5452202461"/>
+  <nd ref="5452202460"/>
+  <nd ref="5452202459"/>
+  <nd ref="5452202458"/>
+  <nd ref="5452202457"/>
+  <nd ref="5452202456"/>
+  <nd ref="5452202455"/>
+  <nd ref="5452202454"/>
+  <nd ref="5452202453"/>
+  <nd ref="5452202452"/>
+  <nd ref="5452202451"/>
+  <nd ref="5452202450"/>
+  <nd ref="5452202449"/>
+  <nd ref="5452202448"/>
+  <nd ref="5452202447"/>
+  <nd ref="5452202446"/>
+  <nd ref="5452202445"/>
+  <nd ref="5452202444"/>
+  <nd ref="5452202443"/>
+  <nd ref="5452202442"/>
+  <nd ref="5452202441"/>
+  <nd ref="5452202440"/>
+  <nd ref="5452202439"/>
+  <nd ref="5452202438"/>
+  <nd ref="5452202437"/>
+  <nd ref="5452202436"/>
+  <nd ref="5452202435"/>
+  <nd ref="5452202434"/>
+  <nd ref="5452202433"/>
+  <nd ref="5452202432"/>
+  <nd ref="5365136877"/>
+  <nd ref="5365136876"/>
+  <nd ref="5365136875"/>
+  <nd ref="5365136874"/>
+  <nd ref="5365136873"/>
+  <nd ref="5365136872"/>
+  <nd ref="5365136871"/>
+  <nd ref="5365136867"/>
+  <nd ref="5365136862"/>
+  <nd ref="5365136861"/>
+  <nd ref="5365136860"/>
+  <nd ref="5365136858"/>
+  <nd ref="5365136855"/>
+  <nd ref="5365136854"/>
+  <nd ref="5365136853"/>
+  <nd ref="5365136852"/>
+  <nd ref="5365136849"/>
+  <nd ref="5365136847"/>
+  <nd ref="5365136846"/>
+  <nd ref="5365136844"/>
+  <nd ref="5365136843"/>
+  <nd ref="5365136842"/>
+  <nd ref="5365132756"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="name:fr" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

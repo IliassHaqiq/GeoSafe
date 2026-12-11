@@ -120,6 +120,21 @@ export interface Analysis {
   predicates: Record<string, string>;
 }
 
+export interface LiveEvent {
+  type: "measurement";
+  measurement: Measurement;
+  geometry: { type: "Point"; coordinates: number[] };
+  alert: AlertProps | null;
+  counts: {
+    open_alerts: number;
+    watch: number;
+    warning: number;
+    severe: number;
+    measurements_15min: number;
+  };
+  kafka: Dashboard["kafka"];
+}
+
 export interface BenchmarkRow {
   id: number;
   run_id: string;

@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -5,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import consumer, db
+from app.live import hub
 from app.routers.api import router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -12,6 +14,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    hub.bind(asyncio.get_running_loop())
     db.open_pool()
     consumer.start()
     yield
@@ -23,8 +26,9 @@ app = FastAPI(
     title="GeoSafe Maroc",
     version="1.0.0",
     description=(
-        "Prototype académique de surveillance des risques d'inondation à Casablanca. "
-        "Les mesures, seuils et zones sont simulés. Ce n'est pas un système officiel."
+        "Prototype de surveillance des risques d'inondation à Casablanca. "
+        "La commune et les arrondissements suivent OpenStreetMap. "
+        "Les mesures restent simulées. Ce n'est pas une carte officielle."
     ),
     lifespan=lifespan,
 )

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2998375 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <way id="556160269" visible="true" version="10" changeset="128573347" timestamp="2022-11-06T23:06:58Z" user="alain2003" uid="578772">
+  <nd ref="5365118002"/>
+  <nd ref="5365118001"/>
+  <nd ref="5365118000"/>
+  <nd ref="5365117995"/>
+  <nd ref="5365117994"/>
+  <nd ref="5365117993"/>
+  <nd ref="5365117992"/>
+  <nd ref="5365117991"/>
+  <nd ref="5365117989"/>
+  <nd ref="5452160328"/>
+  <nd ref="5452160329"/>
+  <nd ref="5452160330"/>
+  <nd ref="5452160331"/>
+  <nd ref="5452160332"/>
+  <nd ref="5452160333"/>
+  <nd ref="5452160334"/>
+  <nd ref="5452160335"/>
+  <nd ref="5452160336"/>
+  <nd ref="5452160337"/>
+  <nd ref="5452160338"/>
+  <nd ref="5452160339"/>
+  <nd ref="5452160340"/>
+  <nd ref="5452160341"/>
+  <nd ref="5452160342"/>
+  <nd ref="5452160343"/>
+  <nd ref="5452160344"/>
+  <nd ref="5452160345"/>
+  <nd ref="5452160346"/>
+  <nd ref="5452160347"/>
+  <nd ref="5452160348"/>
+  <nd ref="5452160349"/>
+  <nd ref="5452160350"/>
+  <nd ref="5452160351"/>
+  <nd ref="5452160352"/>
+  <nd ref="5452160353"/>
+  <nd ref="5452160354"/>
+  <nd ref="5452160355"/>
+  <nd ref="5452160356"/>
+  <nd ref="5452160357"/>
+  <nd ref="5452160358"/>
+  <nd ref="5452160359"/>
+  <nd ref="5452160360"/>
+  <nd ref="5452160361"/>
+  <nd ref="5452160362"/>
+  <nd ref="5452160363"/>
+  <nd ref="5452160364"/>
+  <nd ref="5452160365"/>
+  <nd ref="5452160366"/>
+  <nd ref="5452160367"/>
+  <nd ref="5452160368"/>
+  <nd ref="5452160369"/>
+  <nd ref="5452160370"/>
+  <nd ref="5452160371"/>
+  <nd ref="5452160372"/>
+  <nd ref="5452160373"/>
+  <nd ref="5452160374"/>
+  <nd ref="5452160375"/>
+  <nd ref="5452160376"/>
+  <nd ref="5452160377"/>
+  <nd ref="5452160378"/>
+  <nd ref="5452160379"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+ <way id="745116642" visible="true" version="1" changeset="77038932" timestamp="2019-11-13T21:13:16Z" user="Tzene19" uid="10228239">
+  <nd ref="5452160379"/>
+  <nd ref="5452160380"/>
+  <nd ref="5452160381"/>
+  <tag k="layer" v="-1"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="tunnel" v="culvert"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

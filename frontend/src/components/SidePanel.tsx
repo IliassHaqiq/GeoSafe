@@ -7,6 +7,7 @@ interface Props {
   dashboard: Dashboard | null;
   alerts: GeoCollection<AlertProps> | null;
   measurements: Measurement[];
+  freshId: number | null;
   analysis: Analysis | null;
   selected: string | null;
   benchmark: BenchmarkRow[] | null;
@@ -59,7 +60,9 @@ export default function SidePanel(props: Props) {
       </div>
       <div className="scroll">
         {props.tab === "alerts" && <Alerts {...props} />}
-        {props.tab === "measures" && <Measures measurements={props.measurements} />}
+        {props.tab === "measures" && (
+          <Measures measurements={props.measurements} freshId={props.freshId} />
+        )}
         {props.tab === "analysis" && <AnalysisView analysis={props.analysis} selected={props.selected} />}
         {props.tab === "perf" && (
           <Performance
@@ -111,14 +114,14 @@ function Alerts(props: Props) {
   );
 }
 
-function Measures({ measurements }: { measurements: Measurement[] }) {
+function Measures({ measurements, freshId }: { measurements: Measurement[]; freshId: number | null }) {
   if (measurements.length === 0) {
     return <div className="empty">En attente de la première mesure sur le topic sensor-measurements.</div>;
   }
   return (
     <>
       {measurements.map((item) => (
-        <div className="measure" key={item.id}>
+        <div className={`measure${item.id === freshId ? " fresh" : ""}`} key={item.id}>
           <div>
             <strong>{item.sensor_name}</strong>
             <div className="note">

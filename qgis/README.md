@@ -4,10 +4,10 @@
 2. Dans QGIS : **Couche → Ajouter une couche → Ajouter une couche PostGIS**.
 3. Nouvelle connexion :
    - Hôte `localhost`
-   - Port `5432`
+   - Port `5433`
    - Base `geosafe`
-   - Utilisateur `geosafe`
-   - Mot de passe `geosafe`
+   - Utilisateur `postgres`
+   - Mot de passe `admin`
    - Cocher « Enregistrer » uniquement sur la machine de démonstration.
 4. Charger les couches qui portent une colonne `geom` :
    - `cities`, `sensors`, `hydrography`, `risk_zones`

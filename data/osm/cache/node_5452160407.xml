@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2957803 spike-08.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <way id="745116643" visible="true" version="1" changeset="77038932" timestamp="2019-11-13T21:13:16Z" user="Tzene19" uid="10228239">
+  <nd ref="5452160381"/>
+  <nd ref="5452160382"/>
+  <nd ref="5452160383"/>
+  <nd ref="5452160384"/>
+  <nd ref="5452160385"/>
+  <nd ref="5452160386"/>
+  <nd ref="5452160387"/>
+  <nd ref="5452160388"/>
+  <nd ref="5452160389"/>
+  <nd ref="5452160390"/>
+  <nd ref="5452160391"/>
+  <nd ref="5452160392"/>
+  <nd ref="5452160393"/>
+  <nd ref="5452160394"/>
+  <nd ref="5452160395"/>
+  <nd ref="5452160396"/>
+  <nd ref="5452160397"/>
+  <nd ref="5452160398"/>
+  <nd ref="5452160399"/>
+  <nd ref="5452160400"/>
+  <nd ref="5452160401"/>
+  <nd ref="5452160402"/>
+  <nd ref="5452160403"/>
+  <nd ref="5452160404"/>
+  <nd ref="5452160405"/>
+  <nd ref="5452160406"/>
+  <nd ref="5452160407"/>
+  <tag k="name" v="Oued Bouskoura"/>
+  <tag k="waterway" v="river"/>
+ </way>
+</osm>

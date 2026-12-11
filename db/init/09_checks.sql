@@ -7,18 +7,29 @@ BEGIN
         SELECT 1
         FROM sensors s
         JOIN cities c ON c.code = 'CASABLANCA'
-        WHERE NOT ST_Within(s.geom, c.geom)
+        WHERE s.code <> 'CSB-BOU-01'
+          AND NOT ST_Within(s.geom, c.geom)
     ) THEN
-        RAISE EXCEPTION 'Un capteur est hors de Casablanca (ST_Within).';
+        RAISE EXCEPTION 'Un capteur de Casablanca est hors de la commune (ST_Within).';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM sensors s
+        JOIN cities c ON c.code = 'CASABLANCA'
+        WHERE s.code = 'CSB-BOU-01'
+          AND ST_Within(s.geom, c.geom)
+    ) THEN
+        RAISE EXCEPTION 'Bouskoura est une commune distincte : le témoin doit rester dehors.';
     END IF;
 
     IF NOT EXISTS (
         SELECT 1
         FROM sensors s
         JOIN risk_zones z ON ST_Within(s.geom, z.geom)
-        WHERE s.code = 'CSB-MED-01' AND z.name = 'Port et Médina'
+        WHERE s.code = 'CSB-MED-01' AND z.name = 'Sidi Belyout'
     ) THEN
-        RAISE EXCEPTION 'CSB-MED-01 devrait être dans Port et Médina.';
+        RAISE EXCEPTION 'CSB-MED-01 devrait être dans Sidi Belyout.';
     END IF;
 
     IF NOT EXISTS (
@@ -34,15 +45,15 @@ BEGIN
         SELECT 1
         FROM sensors s
         JOIN risk_zones z ON ST_Within(s.geom, z.geom)
-        WHERE s.code = 'CSB-EXT-01'
+        WHERE s.code = 'CSB-EXT-01' AND z.name = 'Sidi Belyout'
     ) THEN
-        RAISE EXCEPTION 'CSB-EXT-01 devrait être hors de toute zone.';
+        RAISE EXCEPTION 'CSB-EXT-01 devrait être hors de Sidi Belyout.';
     END IF;
 
     IF NOT EXISTS (
         SELECT 1
         FROM sensors s
-        JOIN risk_zones z ON z.name = 'Port et Médina'
+        JOIN risk_zones z ON z.name = 'Sidi Belyout'
         WHERE s.code = 'CSB-EXT-01'
           AND ST_DWithin(s.geom_utm, z.geom_utm, 300)
           AND NOT ST_Within(s.geom, z.geom)

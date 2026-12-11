@@ -55,6 +55,7 @@ interface Props {
   alerts: GeoCollection<AlertProps> | null;
   buffer: { type: "Polygon"; coordinates: number[][][] } | null;
   selected: string | null;
+  flash: string | null;
   focus: { lat: number; lon: number; nonce: number } | null;
   layers: Layers;
   onToggle: (key: keyof Layers) => void;
@@ -98,6 +99,13 @@ function alertIcon(level: string) {
     iconAnchor: [11, 11],
   });
 }
+
+const liveIcon = L.divIcon({
+  className: "alert-icon",
+  html: `<span class="ping live"></span>`,
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
+});
 
 export default function MapPanel(props: Props) {
   const palette = PALETTE[props.theme];
@@ -176,11 +184,12 @@ export default function MapPanel(props: Props) {
             const level = alertLevel.get(feature.properties.code) ?? feature.properties.zone_level;
             const color = (level && (ALERT_COLOR[level] || ZONE_COLOR[level])) || palette.neutral;
             const selected = props.selected === feature.properties.code;
+            const flashing = props.flash === feature.properties.code;
             return (
               <CircleMarker
                 key={feature.properties.code}
                 center={[lat, lon]}
-                radius={selected ? 11 : 7}
+                radius={selected ? 11 : flashing ? 10 : 7}
                 pathOptions={{
                   color: selected ? palette.outline : palette.sensorStroke,
                   weight: selected ? 3 : 2,
@@ -207,6 +216,16 @@ export default function MapPanel(props: Props) {
               </CircleMarker>
             );
           })}
+        {props.layers.sensors &&
+          props.flash &&
+          props.sensors?.features
+            .filter((feature) => feature.properties.code === props.flash)
+            .map((feature) => {
+              const [lon, lat] = pointOf(feature);
+              return (
+                <Marker key={`live-${feature.properties.code}`} position={[lat, lon]} icon={liveIcon} interactive={false} />
+              );
+            })}
         {props.layers.alerts &&
           props.alerts?.features.map((feature) => {
             const [lon, lat] = pointOf(feature);
